@@ -1,0 +1,40 @@
+@* LEGACY REFERENCE — replaced by spa/src/app/features/transactions/ *@
+@model IEnumerable<LedgerBook.Models.TransactionViewModel>
+
+@{
+    ViewBag.Title = "Journal Entries";
+}
+
+<h1>Journal Entries</h1>
+<a href="@Url.Action("Create")" class="btn">+ New Entry</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Reference</th>
+            <th>Description</th>
+            <th>Debit</th>
+            <th>Credit</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var txn in Model)
+        {
+            <tr>
+                <td>@txn.Date.ToString("dd MMM yyyy")</td>
+                <td>@txn.Reference</td>
+                <td>@txn.Description</td>
+                <td>@txn.TotalDebit.ToString("C")</td>
+                <td>@txn.TotalCredit.ToString("C")</td>
+                <td>
+                    @* Inline badge — duplicated in every view that shows status *@
+                    <span class="badge badge-@txn.Status.ToString().ToLower()">
+                        @txn.Status
+                    </span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,92 @@
+<app-page-header title="New Journal Entry" subtitle="Double-entry — debits must equal credits">
+  <a routerLink="/transactions" class="btn btn--ghost">← Cancel</a>
+</app-page-header>
+
+<div class="card form-card">
+  @if (error) {
+    <div class="error-state" style="margin-bottom:1rem">{{ error }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="header-grid">
+      <div class="field">
+        <label class="label">Date <span class="required">*</span></label>
+        <input class="input" type="date" formControlName="date" />
+      </div>
+      <div class="field">
+        <label class="label">Reference <span class="required">*</span></label>
+        <input class="input" formControlName="reference" placeholder="JE-013" />
+      </div>
+      <div class="field field--wide">
+        <label class="label">Description <span class="required">*</span></label>
+        <input class="input" formControlName="description" placeholder="Brief description" />
+      </div>
+    </div>
+
+    <div class="lines-section">
+      <div class="lines-header">
+        <span>Lines</span>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="addLine()">+ Add Line</button>
+      </div>
+
+      <table class="lines-table">
+        <thead>
+          <tr>
+            <th>Account Code</th>
+            <th>Description</th>
+            <th class="text-right">Debit (€)</th>
+            <th class="text-right">Credit (€)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody formArrayName="lines">
+          @for (line of lines.controls; track line; let i = $index) {
+            <tr [formGroupName]="i">
+              <td>
+                <input class="input input--sm" formControlName="accountCode" placeholder="1000" />
+              </td>
+              <td>
+                <input class="input input--sm" formControlName="description" placeholder="Optional memo" />
+              </td>
+              <td>
+                <input class="input input--sm text-right" type="number" min="0" step="0.01"
+                       formControlName="debit" />
+              </td>
+              <td>
+                <input class="input input--sm text-right" type="number" min="0" step="0.01"
+                       formControlName="credit" />
+              </td>
+              <td>
+                <button type="button" class="remove-btn" (click)="removeLine(i)"
+                        [disabled]="lines.length <= 2">✕</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" class="totals-label">Totals</td>
+            <td class="text-right amount" [class.amount--positive]="isBalanced">
+              {{ totalDebit | currency:'EUR':'symbol':'1.2-2' }}
+            </td>
+            <td class="text-right amount" [class.amount--positive]="isBalanced">
+              {{ totalCredit | currency:'EUR':'symbol':'1.2-2' }}
+            </td>
+            <td>
+              <span class="balance-indicator" [class.balanced]="isBalanced">
+                {{ isBalanced ? '✓ Balanced' : '✗ Unbalanced' }}
+              </span>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving || !isBalanced">
+        {{ saving ? 'Saving…' : 'Post Journal Entry' }}
+      </button>
+      <a routerLink="/transactions" class="btn btn--ghost">Cancel</a>
+    </div>
+  </form>
+</div>

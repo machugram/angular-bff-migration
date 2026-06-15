@@ -1,0 +1,68 @@
+[
+  {
+    "id": "C001",
+    "name": "Acme Corp",
+    "type": "CUSTOMER",
+    "email": "accounts@acme.example",
+    "phone": "+353 1 555 0101",
+    "address": "12 Industrial Park, Dublin 12",
+    "tax_id": "IE1234567T",
+    "is_active": true,
+    "created_at": "2024-01-10T09:00:00"
+  },
+  {
+    "id": "C002",
+    "name": "Bright Supplies Ltd",
+    "type": "VENDOR",
+    "email": "billing@brightsupplies.example",
+    "phone": "+353 21 555 0202",
+    "address": "7 Commerce Road, Cork",
+    "tax_id": "IE7654321V",
+    "is_active": true,
+    "created_at": "2024-01-11T10:00:00"
+  },
+  {
+    "id": "C003",
+    "name": "Delta Solutions",
+    "type": "CUSTOMER",
+    "email": "finance@deltasolutions.example",
+    "phone": "+353 1 555 0303",
+    "address": "45 Tech Quarter, Dublin 2",
+    "tax_id": "IE2345678T",
+    "is_active": true,
+    "created_at": "2024-01-15T11:00:00"
+  },
+  {
+    "id": "C004",
+    "name": "Green Energy Co",
+    "type": "VENDOR",
+    "email": "payables@greenenergy.example",
+    "phone": "+353 91 555 0404",
+    "address": "23 Renewable Park, Galway",
+    "tax_id": "IE3456789V",
+    "is_active": true,
+    "created_at": "2024-01-18T09:30:00"
+  },
+  {
+    "id": "C005",
+    "name": "Harbour Tech",
+    "type": "CUSTOMER",
+    "email": "ap@harbourtech.example",
+    "phone": "+353 1 555 0505",
+    "address": "8 Docklands, Dublin 1",
+    "tax_id": "IE4567890T",
+    "is_active": true,
+    "created_at": "2024-02-01T08:00:00"
+  },
+  {
+    "id": "C006",
+    "name": "IrishPrint Ltd",
+    "type": "VENDOR",
+    "email": "invoices@irishprint.example",
+    "phone": "+353 1 555 0606",
+    "address": "55 Print House, Sandyford",
+    "tax_id": "IE5678901V",
+    "is_active": false,
+    "created_at": "2024-02-05T10:00:00"
+  }
+]

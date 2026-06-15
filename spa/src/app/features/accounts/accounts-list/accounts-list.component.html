@@ -1,0 +1,85 @@
+<app-page-header title="Chart of Accounts" subtitle="Double-entry account hierarchy">
+  <a routerLink="new" class="btn btn--primary">+ New Account</a>
+</app-page-header>
+
+@if (loading$ | async) {
+  <div class="loading-state">Loading accounts…</div>
+} @else {
+  @if (error$ | async; as err) {
+    <div class="error-state">{{ err }}</div>
+  } @else {
+    @if (accounts$ | async; as accounts) {
+      <div class="summary-row">
+        <div class="summary-chip">
+          Assets <strong>{{ totalAssets$ | async | currency:'EUR':'symbol':'1.2-2' }}</strong>
+        </div>
+        <div class="summary-chip">
+          Liabilities <strong>{{ totalLiabs$ | async | currency:'EUR':'symbol':'1.2-2' }}</strong>
+        </div>
+        <div class="summary-chip">
+          Net Income
+          <strong [class.amount--positive]="(netIncome$ | async)! >= 0"
+                  [class.amount--negative]="(netIncome$ | async)! < 0">
+            {{ netIncome$ | async | currency:'EUR':'symbol':'1.2-2' }}
+          </strong>
+        </div>
+      </div>
+
+      @for (type of accountTypes; track type) {
+        @if (filterByType(accounts, type).length) {
+          <div class="card account-group">
+            <div class="group-header">
+              <span class="group-label">{{ type }}</span>
+              <span class="group-total amount">
+                {{ typeTotal(accounts, type) | currency:'EUR':'symbol':'1.2-2' }}
+              </span>
+            </div>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Name</th>
+                  <th>Normal Balance</th>
+                  <th class="text-right">Balance</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (account of filterByType(accounts, type); track account.id) {
+                  <tr [class.row--inactive]="!account.isActive">
+                    <td class="text-mono">{{ account.code }}</td>
+                    <td>
+                      {{ account.name }}
+                      @if (account.parentCode) {
+                        <span class="parent-ref"> ← {{ account.parentCode }}</span>
+                      }
+                    </td>
+                    <td>
+                      <span class="normal-balance"
+                            [class.nb--debit]="account.normalBalance === 'DEBIT'"
+                            [class.nb--credit]="account.normalBalance === 'CREDIT'">
+                        {{ account.normalBalance }}
+                      </span>
+                    </td>
+                    <td class="text-right amount"
+                        [class.amount--positive]="account.balance >= 0"
+                        [class.amount--negative]="account.balance < 0">
+                      {{ account.balance | currency:'EUR':'symbol':'1.2-2' }}
+                    </td>
+                    <td>
+                      <span class="badge"
+                            [class.badge--success]="account.isActive"
+                            [class.badge--neutral]="!account.isActive">
+                        {{ account.isActive ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    }
+  }
+}

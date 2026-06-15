@@ -1,0 +1,58 @@
+<app-page-header title="Invoices" subtitle="Accounts Receivable (AR)">
+  <a routerLink="new" class="btn btn--primary">+ New Invoice</a>
+</app-page-header>
+
+@if (loading$ | async) {
+  <div class="loading-state">Loading invoices…</div>
+} @else {
+  @if (error$ | async; as err) {
+    <div class="error-state">{{ err }}</div>
+  } @else {
+    <div class="summary-row">
+      <div class="summary-chip">
+        Outstanding AR
+        <strong>{{ outstandingTotal$ | async | currency:'EUR':'symbol':'1.2-2' }}</strong>
+      </div>
+      @if ((overdueInvoices$ | async)?.length) {
+        <div class="summary-chip summary-chip--danger">
+          ⚠ {{ (overdueInvoices$ | async)?.length }} overdue
+        </div>
+      }
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Number</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Due Date</th>
+            <th class="text-right">Total</th>
+            <th class="text-right">Balance Due</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inv of (invoices$ | async) ?? []; track inv.id) {
+            <tr [class.row--overdue]="inv.status === 'OVERDUE'">
+              <td class="text-mono">{{ inv.number }}</td>
+              <td>{{ inv.contactName }}</td>
+              <td class="text-mono text-muted">{{ inv.date }}</td>
+              <td class="text-mono" [class.text-danger]="inv.status === 'OVERDUE'">{{ inv.dueDate }}</td>
+              <td class="text-right amount">{{ inv.total | currency:'EUR':'symbol':'1.2-2' }}</td>
+              <td class="text-right amount"
+                  [class.amount--positive]="inv.balanceDue === 0"
+                  [class.amount--negative]="inv.balanceDue > 0">
+                {{ inv.balanceDue | currency:'EUR':'symbol':'1.2-2' }}
+              </td>
+              <td><app-status-badge [status]="inv.status" /></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty-row">No invoices found</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

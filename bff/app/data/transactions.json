@@ -1,0 +1,146 @@
+[
+  {
+    "id": "TXN-001",
+    "date": "2024-01-15",
+    "description": "Owner capital contribution",
+    "reference": "JE-001",
+    "status": "POSTED",
+    "created_at": "2024-01-15T09:00:00",
+    "lines": [
+      {"id": "L001", "account_code": "1000", "account_name": "Cash", "description": "Owner investment", "debit": 30000.00, "credit": 0.00},
+      {"id": "L002", "account_code": "3000", "account_name": "Owner Capital", "description": "Owner investment", "debit": 0.00, "credit": 30000.00}
+    ]
+  },
+  {
+    "id": "TXN-002",
+    "date": "2024-01-20",
+    "description": "Purchase equipment on credit",
+    "reference": "JE-002",
+    "status": "POSTED",
+    "created_at": "2024-01-20T10:00:00",
+    "lines": [
+      {"id": "L003", "account_code": "1500", "account_name": "Equipment", "description": "Office laptops and servers", "debit": 25000.00, "credit": 0.00},
+      {"id": "L004", "account_code": "2500", "account_name": "Long-term Debt", "description": "Bank loan for equipment", "debit": 0.00, "credit": 25000.00}
+    ]
+  },
+  {
+    "id": "TXN-003",
+    "date": "2024-02-01",
+    "description": "Purchase inventory for resale",
+    "reference": "JE-003",
+    "status": "POSTED",
+    "created_at": "2024-02-01T09:00:00",
+    "lines": [
+      {"id": "L005", "account_code": "1200", "account_name": "Inventory", "description": "Stock purchase", "debit": 8000.00, "credit": 0.00},
+      {"id": "L006", "account_code": "1000", "account_name": "Cash", "description": "Stock purchase", "debit": 0.00, "credit": 8000.00}
+    ]
+  },
+  {
+    "id": "TXN-004",
+    "date": "2024-02-15",
+    "description": "Sales to Acme Corp",
+    "reference": "JE-004",
+    "status": "POSTED",
+    "created_at": "2024-02-15T11:00:00",
+    "lines": [
+      {"id": "L007", "account_code": "1100", "account_name": "Accounts Receivable", "description": "Invoice INV-001 to Acme Corp", "debit": 12000.00, "credit": 0.00},
+      {"id": "L008", "account_code": "4000", "account_name": "Sales Revenue", "description": "Sales revenue", "debit": 0.00, "credit": 12000.00}
+    ]
+  },
+  {
+    "id": "TXN-005",
+    "date": "2024-02-15",
+    "description": "COGS for Acme Corp sale",
+    "reference": "JE-005",
+    "status": "POSTED",
+    "created_at": "2024-02-15T11:05:00",
+    "lines": [
+      {"id": "L009", "account_code": "5000", "account_name": "Cost of Goods Sold", "description": "Cost of goods sold", "debit": 7000.00, "credit": 0.00},
+      {"id": "L010", "account_code": "1200", "account_name": "Inventory", "description": "Inventory released", "debit": 0.00, "credit": 7000.00}
+    ]
+  },
+  {
+    "id": "TXN-006",
+    "date": "2024-03-01",
+    "description": "Monthly rent payment",
+    "reference": "JE-006",
+    "status": "POSTED",
+    "created_at": "2024-03-01T08:00:00",
+    "lines": [
+      {"id": "L011", "account_code": "5200", "account_name": "Rent Expense", "description": "Q1 rent - March", "debit": 2000.00, "credit": 0.00},
+      {"id": "L012", "account_code": "1000", "account_name": "Cash", "description": "Rent payment", "debit": 0.00, "credit": 2000.00}
+    ]
+  },
+  {
+    "id": "TXN-007",
+    "date": "2024-03-31",
+    "description": "Monthly salaries",
+    "reference": "JE-007",
+    "status": "POSTED",
+    "created_at": "2024-03-31T17:00:00",
+    "lines": [
+      {"id": "L013", "account_code": "5100", "account_name": "Salaries Expense", "description": "March salaries", "debit": 4000.00, "credit": 0.00},
+      {"id": "L014", "account_code": "1000", "account_name": "Cash", "description": "Salaries paid", "debit": 0.00, "credit": 4000.00}
+    ]
+  },
+  {
+    "id": "TXN-008",
+    "date": "2024-04-10",
+    "description": "Service revenue - Delta Solutions",
+    "reference": "JE-008",
+    "status": "POSTED",
+    "created_at": "2024-04-10T10:00:00",
+    "lines": [
+      {"id": "L015", "account_code": "1000", "account_name": "Cash", "description": "Payment received", "debit": 8000.00, "credit": 0.00},
+      {"id": "L016", "account_code": "4100", "account_name": "Service Revenue", "description": "Consulting services", "debit": 0.00, "credit": 8000.00}
+    ]
+  },
+  {
+    "id": "TXN-009",
+    "date": "2024-05-05",
+    "description": "Sales to Harbour Tech",
+    "reference": "JE-009",
+    "status": "POSTED",
+    "created_at": "2024-05-05T09:30:00",
+    "lines": [
+      {"id": "L017", "account_code": "1100", "account_name": "Accounts Receivable", "description": "Invoice INV-003 to Harbour Tech", "debit": 5000.00, "credit": 0.00},
+      {"id": "L018", "account_code": "4000", "account_name": "Sales Revenue", "description": "Product sales", "debit": 0.00, "credit": 5000.00}
+    ]
+  },
+  {
+    "id": "TXN-010",
+    "date": "2024-05-31",
+    "description": "Depreciation - Equipment",
+    "reference": "JE-010",
+    "status": "POSTED",
+    "created_at": "2024-05-31T23:59:00",
+    "lines": [
+      {"id": "L019", "account_code": "5300", "account_name": "Utilities Expense", "description": "Utilities May", "debit": 800.00, "credit": 0.00},
+      {"id": "L020", "account_code": "1000", "account_name": "Cash", "description": "Utilities paid", "debit": 0.00, "credit": 800.00}
+    ]
+  },
+  {
+    "id": "TXN-011",
+    "date": "2024-06-10",
+    "description": "Accrued supplier payable",
+    "reference": "JE-011",
+    "status": "POSTED",
+    "created_at": "2024-06-10T10:00:00",
+    "lines": [
+      {"id": "L021", "account_code": "5000", "account_name": "Cost of Goods Sold", "description": "Goods received not invoiced", "debit": 11000.00, "credit": 0.00},
+      {"id": "L022", "account_code": "2000", "account_name": "Accounts Payable", "description": "Accrued to Bright Supplies", "debit": 0.00, "credit": 11000.00}
+    ]
+  },
+  {
+    "id": "TXN-012",
+    "date": "2024-06-15",
+    "description": "Sales revenue Q2",
+    "reference": "JE-012",
+    "status": "DRAFT",
+    "created_at": "2024-06-15T09:00:00",
+    "lines": [
+      {"id": "L023", "account_code": "1100", "account_name": "Accounts Receivable", "description": "Invoice INV-004 pending", "debit": 15000.00, "credit": 0.00},
+      {"id": "L024", "account_code": "4000", "account_name": "Sales Revenue", "description": "Q2 sales", "debit": 0.00, "credit": 15000.00}
+    ]
+  }
+]

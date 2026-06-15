@@ -1,0 +1,14 @@
+# Python
+bff/.venv/
+bff/__pycache__/
+bff/**/__pycache__/
+bff/**/*.pyc
+bff/.env
+
+# Node
+spa/node_modules/
+spa/dist/
+spa/.angular/
+
+# macOS
+.DS_Store

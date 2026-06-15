@@ -1,0 +1,83 @@
+<app-page-header title="Trial Balance" subtitle="Total debits must equal total credits for the books to balance">
+  <button class="btn btn--ghost" (click)="refresh()">↺ Refresh</button>
+</app-page-header>
+
+@if (loading$ | async) {
+  <div class="loading-state">Generating trial balance…</div>
+} @else {
+  @if (error$ | async; as err) {
+    <div class="error-state">{{ err }}</div>
+  } @else {
+    @if (trialBalance$ | async; as tb) {
+      <div class="as-of">As of {{ tb.asOfDate }}</div>
+
+      <div class="balance-indicator card"
+           [class.balanced]="tb.isBalanced"
+           [class.unbalanced]="!tb.isBalanced">
+        @if (tb.isBalanced) {
+          <span class="balance-icon">✓</span>
+          <span>Books are <strong>balanced</strong> — total debits equal total credits</span>
+        } @else {
+          <span class="balance-icon">✗</span>
+          <span>Books are <strong>unbalanced</strong> — difference:
+            {{ (tb.totalDebits - tb.totalCredits) | currency:'EUR':'symbol':'1.2-2' }}
+          </span>
+        }
+      </div>
+
+      @for (type of accountTypes; track type) {
+        @if (linesByType(tb.lines, type); as lines) {
+          @if (lines.length) {
+            <div class="type-section">
+              <div class="type-header">{{ type }}</div>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Account Name</th>
+                    <th class="text-right">Debit</th>
+                    <th class="text-right">Credit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (line of lines; track line.accountCode) {
+                    <tr>
+                      <td class="text-mono">{{ line.accountCode }}</td>
+                      <td>{{ line.accountName }}</td>
+                      <td class="text-right amount">
+                        @if (line.debitBalance > 0) {
+                          {{ line.debitBalance | currency:'EUR':'symbol':'1.2-2' }}
+                        }
+                      </td>
+                      <td class="text-right amount text-muted">
+                        @if (line.creditBalance > 0) {
+                          {{ line.creditBalance | currency:'EUR':'symbol':'1.2-2' }}
+                        }
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+
+      <div class="totals-row card">
+        <span class="totals-label">Grand Totals</span>
+        <span class="totals-value">
+          Debits: <strong>{{ tb.totalDebits | currency:'EUR':'symbol':'1.2-2' }}</strong>
+        </span>
+        <span class="totals-sep">|</span>
+        <span class="totals-value">
+          Credits: <strong>{{ tb.totalCredits | currency:'EUR':'symbol':'1.2-2' }}</strong>
+        </span>
+        <span class="badge"
+              [class.badge--success]="tb.isBalanced"
+              [class.badge--danger]="!tb.isBalanced">
+          {{ tb.isBalanced ? 'BALANCED' : 'UNBALANCED' }}
+        </span>
+      </div>
+    }
+  }
+}

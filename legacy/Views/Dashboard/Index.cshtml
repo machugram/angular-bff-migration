@@ -1,0 +1,76 @@
+@* LEGACY REFERENCE — replaced by spa/src/app/features/dashboard/dashboard.component.ts *@
+@* Problems with this approach:
+     - Every number change requires full page reload
+     - ViewBag is untyped — typos silently produce null in the view
+     - No loading state — user sees blank/stale data during slow queries
+     - Hard to test — requires a running ASP.NET host
+*@
+
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="dashboard">
+    <h1>LedgerBook Dashboard</h1>
+
+    @* Static summary cards — data set in DashboardController.cs *@
+    <div class="summary-cards">
+        <div class="card">
+            <h3>Total Assets</h3>
+            @* ViewBag is dynamic — no compile-time check that this key exists *@
+            <p class="amount">@ViewBag.TotalAssets.ToString("C")</p>
+        </div>
+        <div class="card">
+            <h3>Total Liabilities</h3>
+            <p class="amount">@ViewBag.TotalLiabilities.ToString("C")</p>
+        </div>
+        <div class="card">
+            <h3>Net Income (YTD)</h3>
+            <p class="amount @(ViewBag.NetIncome >= 0 ? "positive" : "negative")">
+                @ViewBag.NetIncome.ToString("C")
+            </p>
+        </div>
+        <div class="card">
+            <h3>Outstanding Invoices</h3>
+            <p class="amount">@ViewBag.OutstandingInvoiceCount</p>
+        </div>
+    </div>
+
+    @* Recent transactions — server-rendered table, no filtering/sorting without reload *@
+    <div class="recent-transactions">
+        <h2>Recent Transactions</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Reference</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var txn in ViewBag.RecentTransactions)
+                {
+                    <tr>
+                        <td>@txn.Date.ToString("dd MMM yyyy")</td>
+                        <td>@txn.Description</td>
+                        <td>@txn.Reference</td>
+                        @* Amount sign convention: positive = net debit *@
+                        <td class="@(txn.NetAmount >= 0 ? "debit" : "credit")">
+                            @txn.NetAmount.ToString("C")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @* No pagination — all rows returned at once *@
+        <a href="@Url.Action("Index", "Transactions")">View all transactions →</a>
+    </div>
+</div>
+
+@* Compare with Angular equivalent:
+   - Summary cards driven by NgRx selectors (computed, reactive, cached)
+   - Loading spinners while Effects are in-flight
+   - Recent transactions table with client-side sort/filter
+   - Zero page reloads
+*@

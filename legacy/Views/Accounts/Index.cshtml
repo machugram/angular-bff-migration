@@ -1,0 +1,44 @@
+@* LEGACY REFERENCE — replaced by spa/src/app/features/accounts/ *@
+@model IEnumerable<LedgerBook.Controllers.AccountViewModel>
+
+@{
+    ViewBag.Title = "Chart of Accounts";
+}
+
+<h1>Chart of Accounts</h1>
+<a href="@Url.Action("Create")" class="btn">+ New Account</a>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Balance</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @* No virtualisation — renders all rows regardless of count *@
+        @foreach (var account in Model)
+        {
+            <tr class="@(account.IsActive ? "" : "inactive")">
+                <td>@account.Code</td>
+                <td>@account.Name</td>
+                <td>@account.Type</td>
+                @* No reactive total — just whatever the server computed at request time *@
+                <td class="@(account.Balance >= 0 ? "positive" : "negative")">
+                    @account.Balance.ToString("C")
+                </td>
+                <td>@(account.IsActive ? "Active" : "Inactive")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* No client-side filtering — would need a full reload with query params *@

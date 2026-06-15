@@ -1,0 +1,105 @@
+<app-page-header title="Dashboard" subtitle="LedgerFlow — financial overview" />
+
+@if (loading$ | async) {
+  <div class="loading-state">Loading financials…</div>
+} @else {
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-card__label">Total Assets</div>
+      <div class="kpi-card__value amount--positive">
+        {{ (totalAssets$ | async) | currency:'EUR':'symbol':'1.2-2' }}
+      </div>
+      <div class="kpi-card__trend trend--up">↑ 4.2% vs last period</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-card__label">Total Liabilities</div>
+      <div class="kpi-card__value">
+        {{ (totalLiabilities$ | async) | currency:'EUR':'symbol':'1.2-2' }}
+      </div>
+      <div class="kpi-card__trend trend--down">↓ 1.1% vs last period</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-card__label">Net Income (YTD)</div>
+      <div class="kpi-card__value"
+           [class.amount--positive]="(netIncome$ | async)! >= 0"
+           [class.amount--negative]="(netIncome$ | async)! < 0">
+        {{ (netIncome$ | async) | currency:'EUR':'symbol':'1.2-2' }}
+      </div>
+      <div class="kpi-card__trend trend--up">↑ 12.5% vs last period</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-card__label">Outstanding AR</div>
+      <div class="kpi-card__value">
+        {{ (outstandingTotal$ | async) | currency:'EUR':'symbol':'1.2-2' }}
+      </div>
+      @if ((overdueInvoices$ | async)?.length) {
+        <div class="kpi-card__trend trend--danger">
+          ⚠ {{ (overdueInvoices$ | async)?.length }} invoice(s) overdue
+        </div>
+      } @else {
+        <div class="kpi-card__trend">All invoices current</div>
+      }
+    </div>
+  </div>
+
+  <div class="section-grid">
+    <div class="card">
+      <h2 class="section-title">Recent Journal Entries</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Ref</th>
+            <th class="text-right">Debit</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (txn of (recentTxns$ | async) ?? []; track txn.id) {
+            <tr>
+              <td class="text-mono">{{ txn.date }}</td>
+              <td>{{ txn.description }}</td>
+              <td class="text-mono text-muted">{{ txn.reference }}</td>
+              <td class="text-right amount">{{ txn.totalDebit | currency:'EUR':'symbol':'1.2-2' }}</td>
+              <td><app-status-badge [status]="txn.status" /></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty-row">No transactions yet</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Outstanding Invoices</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Invoice</th>
+            <th>Customer</th>
+            <th>Due</th>
+            <th class="text-right">Balance Due</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inv of (outstandingCount$ | async) ?? []; track inv.id) {
+            <tr>
+              <td class="text-mono">{{ inv.number }}</td>
+              <td>{{ inv.contactName }}</td>
+              <td class="text-mono text-muted">{{ inv.dueDate }}</td>
+              <td class="text-right amount">{{ inv.balanceDue | currency:'EUR':'symbol':'1.2-2' }}</td>
+              <td><app-status-badge [status]="inv.status" /></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="empty-row">No outstanding invoices</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

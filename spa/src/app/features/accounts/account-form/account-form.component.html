@@ -1,0 +1,64 @@
+<app-page-header title="New Account" subtitle="Add an account to the chart of accounts">
+  <a routerLink="/accounts" class="btn btn--ghost">← Cancel</a>
+</app-page-header>
+
+<div class="card form-card">
+  @if (error) {
+    <div class="error-state" style="margin-bottom:1rem">{{ error }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <div class="field">
+        <label class="label">Account Code <span class="required">*</span></label>
+        <input class="input" formControlName="code" placeholder="e.g. 1100" />
+        @if (form.get('code')?.invalid && form.get('code')?.touched) {
+          <span class="field-error">Code is required (max 10 chars)</span>
+        }
+      </div>
+
+      <div class="field field--wide">
+        <label class="label">Account Name <span class="required">*</span></label>
+        <input class="input" formControlName="name" placeholder="e.g. Cash at Bank" />
+        @if (form.get('name')?.invalid && form.get('name')?.touched) {
+          <span class="field-error">Name is required</span>
+        }
+      </div>
+
+      <div class="field">
+        <label class="label">Account Type <span class="required">*</span></label>
+        <select class="input" formControlName="type" (change)="onTypeChange()">
+          @for (t of accountTypes; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Normal Balance <span class="required">*</span></label>
+        <select class="input" formControlName="normalBalance">
+          @for (nb of normalBalances; track nb) {
+            <option [value]="nb">{{ nb }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Parent Account Code</label>
+        <input class="input" formControlName="parentCode" placeholder="e.g. 1500 (optional)" />
+      </div>
+
+      <div class="field field--full">
+        <label class="label">Description</label>
+        <input class="input" formControlName="description" placeholder="Brief description of this account" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving">
+        {{ saving ? 'Saving…' : 'Create Account' }}
+      </button>
+      <a routerLink="/accounts" class="btn btn--ghost">Cancel</a>
+    </div>
+  </form>
+</div>

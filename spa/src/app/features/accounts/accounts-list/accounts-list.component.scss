@@ -1,0 +1,30 @@
+.summary-row {
+  display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+}
+.summary-chip {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); padding: .5rem 1rem; font-size: .875rem;
+  color: var(--color-text-muted);
+  strong { color: var(--color-text); margin-left: .375rem; }
+}
+.account-group { margin-bottom: 1rem; padding: 0; overflow: hidden; }
+.group-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .75rem 1rem; background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+.group-label {
+  font-size: .7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--color-text-muted);
+}
+.group-total { font-weight: 600; font-variant-numeric: tabular-nums; }
+.text-right { text-align: right; }
+.text-mono { font-family: 'SF Mono', 'Fira Mono', monospace; font-size: .8125rem; }
+.row--inactive { opacity: .5; }
+.parent-ref { font-size: .75rem; color: var(--color-text-muted); }
+.normal-balance {
+  font-size: .7rem; font-weight: 600; padding: .125rem .5rem;
+  border-radius: 999px; text-transform: uppercase; letter-spacing: .04em;
+  &.nb--debit  { background: #dbeafe; color: #1d4ed8; }
+  &.nb--credit { background: #f3e8ff; color: #7c3aed; }
+}
